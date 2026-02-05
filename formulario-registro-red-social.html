@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - SocialConnect</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+
+        .formulario {
+            padding: 40px;
+        }
+
+        .campo {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .requerido {
+            color: #e74c3c;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="date"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            outline: none;
+            font-family: inherit;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .campo-ayuda {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .fila {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .checkbox-grupo {
+            margin-top: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .boton {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .boton:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .boton:active {
+            transform: translateY(0);
+        }
+
+        .mensaje-exito {
+            display: none;
+            background: #2ecc71;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+
+        .terminos {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .terminos a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .terminos a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .fila {
+                grid-template-columns: 1fr;
+            }
+            
+            .formulario {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌐 SocialConnect</h1>
+            <p>Únete a nuestra comunidad y conecta con el mundo</p>
+        </div>
+
+        <div class="formulario">
+            <div class="campo">
+                <label>Nombre completo <span class="requerido">*</span></label>
+                <div class="fila">
+                    <div>
+                        <input type="text" id="nombre" placeholder="Nombre" required>
+                    </div>
+                    <div>
+                        <input type="text" id="apellidos" placeholder="Apellidos" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="usuario">Nombre de usuario <span class="requerido">*</span></label>
+                <input type="text" id="usuario" placeholder="@tunombredeusuario" required>
+                <div class="campo-ayuda">Mínimo 4 caracteres. Solo letras, números y guiones bajos.</div>
+            </div>
+
+            <div class="campo">
+                <label for="email">Correo electrónico <span class="requerido">*</span></label>
+                <input type="email" id="email" placeholder="tu@email.com" required>
+            </div>
+
+            <div class="campo">
+                <label for="telefono">Teléfono <span class="requerido">*</span></label>
+                <input type="tel" id="telefono" placeholder="+34 600 000 000" required>
+                <div class="campo-ayuda">Para recuperación de cuenta y seguridad.</div>
+            </div>
+
+            <div class="campo">
+                <label for="fecha-nacimiento">Fecha de nacimiento <span class="requerido">*</span></label>
+                <input type="date" id="fecha-nacimiento" required>
+                <div class="campo-ayuda">Debes ser mayor de 13 años para registrarte.</div>
+            </div>
+
+            <div class="campo">
+                <label for="genero">Género <span class="requerido">*</span></label>
+                <select id="genero" required>
+                    <option value="">Selecciona una opción</option>
+                    <option value="masculino">Masculino</option>
+                    <option value="femenino">Femenino</option>
+                    <option value="otro">Otro</option>
+                    <option value="prefiero-no-decir">Prefiero no decir</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="pais">País <span class="requerido">*</span></label>
+                <select id="pais" required>
+                    <option value="">Selecciona tu país</option>
+                    <option value="espana">España</option>
+                    <option value="mexico">México</option>
+                    <option value="argentina">Argentina</option>
+                    <option value="colombia">Colombia</option>
+                    <option value="chile">Chile</option>
+                    <option value="peru">Perú</option>
+                    <option value="otro">Otro</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="password">Contraseña <span class="requerido">*</span></label>
+                <input type="password" id="password" placeholder="Crea una contraseña segura" required>
+                <div class="campo-ayuda">Mínimo 8 caracteres, debe incluir mayúsculas, minúsculas y números.</div>
+            </div>
+
+            <div class="campo">
+                <label for="password-confirmar">Confirmar contraseña <span class="requerido">*</span></label>
+                <input type="password" id="password-confirmar" placeholder="Repite tu contraseña" required>
+            </div>
+
+            <div class="campo">
+                <label for="bio">Biografía (opcional)</label>
+                <textarea id="bio" placeholder="Cuéntanos algo sobre ti..."></textarea>
+                <div class="campo-ayuda">Máximo 500 caracteres.</div>
+            </div>
+
+            <div class="campo">
+                <label>Intereses (opcional)</label>
+                <div class="checkbox-grupo">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="interes-tecnologia" value="tecnologia">
+                        <label for="interes-tecnologia">Tecnología</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="interes-deportes" value="deportes">
+                        <label for="interes-deportes">Deportes</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="interes-musica" value="musica">
+                        <label for="interes-musica">Música</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="interes-arte" value="arte">
+                        <label for="interes-arte">Arte y diseño</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="interes-viajes" value="viajes">
+                        <label for="interes-viajes">Viajes</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="campo">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="terminos" required>
+                    <label for="terminos" class="terminos">
+                        Acepto los <a href="#">Términos y Condiciones</a> y la <a href="#">Política de Privacidad</a> <span class="requerido">*</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="campo">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="newsletter">
+                    <label for="newsletter" class="terminos">
+                        Deseo recibir noticias y actualizaciones de SocialConnect
+                    </label>
+                </div>
+            </div>
+
+            <button type="button" class="boton" onclick="registrar()">Crear cuenta</button>
+
+            <div class="mensaje-exito" id="mensaje-exito">
+                ✅ ¡Registro exitoso! Bienvenido a SocialConnect
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function registrar() {
+            const nombre = document.getElementById('nombre').value;
+            const apellidos = document.getElementById('apellidos').value;
+            const usuario = document.getElementById('usuario').value;
+            const email = document.getElementById('email').value;
+            const telefono = document.getElementById('telefono').value;
+            const fechaNacimiento = document.getElementById('fecha-nacimiento').value;
+            const genero = document.getElementById('genero').value;
+            const pais = document.getElementById('pais').value;
+            const password = document.getElementById('password').value;
+            const passwordConfirmar = document.getElementById('password-confirmar').value;
+            const terminos = document.getElementById('terminos').checked;
+
+            if (!nombre || !apellidos || !usuario || !email || !telefono || !fechaNacimiento || !genero || !pais || !password || !passwordConfirmar) {
+                alert('Por favor, completa todos los campos obligatorios (*)');
+                return;
+            }
+
+            if (usuario.length < 4) {
+                alert('El nombre de usuario debe tener al menos 4 caracteres');
+                return;
+            }
+
+            if (password.length < 8) {
+                alert('La contraseña debe tener al menos 8 caracteres');
+                return;
+            }
+
+            if (password !== passwordConfirmar) {
+                alert('Las contraseñas no coinciden');
+                return;
+            }
+
+            const fechaNac = new Date(fechaNacimiento);
+            const hoy = new Date();
+            const edad = hoy.getFullYear() - fechaNac.getFullYear();
+            
+            if (edad < 13) {
+                alert('Debes ser mayor de 13 años para registrarte');
+                return;
+            }
+
+            if (!terminos) {
+                alert('Debes aceptar los términos y condiciones');
+                return;
+            }
+
+            const intereses = [];
+            document.querySelectorAll('.checkbox-grupo input[type="checkbox"]:checked').forEach(cb => {
+                intereses.push(cb.value);
+            });
+
+            const bio = document.getElementById('bio').value;
+            const newsletter = document.getElementById('newsletter').checked;
+
+            console.log('Datos de registro:', {
+                nombre,
+                apellidos,
+                usuario,
+                email,
+                telefono,
+                fechaNacimiento,
+                genero,
+                pais,
+                bio,
+                intereses,
+                newsletter
+            });
+
+            document.getElementById('mensaje-exito').style.display = 'block';
+            
+            setTimeout(() => {
+                alert('¡Cuenta creada exitosamente! En una aplicación real, ahora serías redirigido a tu perfil.');
+            }, 500);
+        }
+
+        document.getElementById('bio').addEventListener('input', function() {
+            if (this.value.length > 500) {
+                this.value = this.value.substring(0, 500);
+            }
+        });
+    </script>
+</body>
+</html>
